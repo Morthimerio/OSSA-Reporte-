@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSSA BAGS · Reporte Q1 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Paleta por mes */
+  --ene: #B5895A;        /* Tostado cálido - Enero */
+  --ene-bg: #FAF4EE;
+  --ene-mid: #C9A07B;
+  --ene-light: #EDD9C0;
+
+  --feb: #3D6B5E;        /* Verde musgo profundo - Febrero */
+  --feb-bg: #EDF3F1;
+  --feb-mid: #5A8C7D;
+  --feb-light: #B8D4CC;
+
+  --mar: #7A4F6D;        /* Vino / ciruela - Marzo */
+  --mar-bg: #F5EFF3;
+  --mar-mid: #9B6E8C;
+  --mar-light: #D4B8CC;
+
+  --black: #0f0f0f;
+  --ink: #1c1c1c;
+  --g700: #3a3a3a;
+  --g500: #6b6b6b;
+  --g300: #b0b0b0;
+  --g100: #f2f2f2;
+  --g50:  #f8f8f8;
+  --border: #e8e8e8;
+  --white: #ffffff;
+
+  --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── UTILITIES ─── */
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 52px; }
+@media(max-width:768px){ .wrap { padding: 0 24px; } }
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--g300);
+}
+
+/* fade-in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .65s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ─── HEADER ─── */
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 52px 0 48px;
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.header-left {}
+.logo-wrap {
+  margin-bottom: 32px;
+}
+.logo-wrap img {
+  height: 24px;
+  width: auto;
+  display: block;
+  filter: grayscale(1) contrast(1.6);
+}
+.header-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+.header-title em {
+  font-style: italic;
+  color: var(--g500);
+}
+.header-sub {
+  font-size: 13px;
+  color: var(--g500);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+.header-right {
+  text-align: right;
+  padding-bottom: 4px;
+}
+.header-period {
+  font-size: 11px;
+  color: var(--g300);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.month-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.month-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot.ene { background: var(--ene); }
+.dot.feb { background: var(--feb); }
+.dot.mar { background: var(--mar); }
+.month-dot.ene-c { color: var(--ene); }
+.month-dot.feb-c { color: var(--feb); }
+.month-dot.mar-c { color: var(--mar); }
+
+/* ─── SECTION ─── */
+.section { padding: 72px 0 0; }
+.section-divider { height: 1px; background: var(--border); margin: 72px 0 0; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-head h2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--g700);
+  white-space: nowrap;
+}
+
+/* ─── KPI CARDS GRID ─── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media(max-width:1000px){ .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:540px){ .kpi-grid { grid-template-columns: 1fr; } }
+
+.kpi-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 26px 22px 22px;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow .25s ease;
+}
+.kpi-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,.06); }
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent, #ccc);
+  border-radius: 10px 10px 0 0;
+}
+.kpi-card[data-month="ene"] { --accent: var(--ene); }
+.kpi-card[data-month="feb"] { --accent: var(--feb); }
+.kpi-card[data-month="mar"] { --accent: var(--mar); }
+
+.kpi-card-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--g300);
+  margin-bottom: 16px;
+}
+
+.kpi-month-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+.kpi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kpi-row-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--g500);
+}
+.kpi-row-label .dot { width: 7px; height: 7px; }
+.kpi-row-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.kpi-row.best .kpi-row-label { color: var(--ink); font-weight: 700; }
+.kpi-row.best .kpi-row-val { font-size: 16px; }
+
+.kpi-bar-wrap { margin-bottom: 14px; }
+.kpi-bar-track { height: 3px; background: var(--g100); border-radius: 2px; margin-top: 4px; }
+.kpi-bar-fill { height: 3px; border-radius: 2px; transition: width .9s cubic-bezier(.16,1,.3,1); }
+
+.kpi-insight {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--g500);
+  padding-top: 12px;
+  border-top: 1px solid var(--g100);
+}
+.kpi-insight strong { color: var(--ink); }
+
+/* ─── CHART SECTION ─── */
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+@media(max-width:900px){ .charts-row { grid-template-columns: 1fr; } }
+
+.chart-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 24px 22px;
+  background: var(--white);
+}
+.chart-card-head { margin-bottom: 20px; }
+.chart-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--black);
+  margin-bottom: 3px;
+}
+.chart-card-sub {
+  font-size: 11px;
+  color: var(--g300);
+}
+.chart-wrap {
+  position: relative;
+  height: 200px;
+}
+.chart-wrap canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.cl-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--g500);
+}
+.cl-dot {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.chart-read {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--g100);
+  font-size: 11.5px;
+  color: var(--g500);
+  line-height: 1.6;
+}
+.chart-read strong { color: var(--ink); }
+
+/* Large double chart */
+.chart-card-wide {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 24px 22px;
+  background: var(--white);
+}
+.chart-pair {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media(max-width:700px){ .chart-pair { grid-template-columns: 1fr; } }
+
+/* ─── MES BLOCKS ─── */
+.mes-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+@media(max-width:900px){ .mes-grid { grid-template-columns: 1fr; } }
+
+.mes-card {
+  border-radius: 10px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.mes-card.ene-c { background: var(--ene-bg); border: 1px solid var(--ene-light); }
+.mes-card.feb-c { background: var(--feb-bg); border: 1px solid var(--feb-light); }
+.mes-card.mar-c { background: var(--mar-bg); border: 1px solid var(--mar-light); }
+
+.mes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.mes-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.mes-card.ene-c .mes-name { color: var(--ene); }
+.mes-card.feb-c .mes-name { color: var(--feb); }
+.mes-card.mar-c .mes-name { color: var(--mar); }
+
+.mes-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: var(--white);
+  opacity: .75;
+}
+.mes-card.ene-c .mes-tag { color: var(--ene); }
+.mes-card.feb-c .mes-tag { color: var(--feb); }
+.mes-card.mar-c .mes-tag { color: var(--mar); }
+
+.mes-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.mes-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  background: rgba(255,255,255,.6);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.mes-metric-lbl { color: var(--g500); font-weight: 400; }
+.mes-metric-val { font-weight: 600; color: var(--ink); }
+
+.mes-body {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--g700);
+}
+.mes-body .highlight {
+  display: inline-block;
+  font-weight: 600;
+}
+.mes-card.ene-c .mes-body .highlight { color: var(--ene); }
+.mes-card.feb-c .mes-body .highlight { color: var(--feb); }
+.mes-card.mar-c .mes-body .highlight { color: var(--mar); }
+
+.mes-promo {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  background: rgba(255,255,255,.7);
+  color: var(--g700);
+  font-style: italic;
+}
+.mes-promo strong { font-style: normal; }
+
+/* ─── CONCLUSIONES ─── */
+.concl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media(max-width:700px){ .concl-grid { grid-template-columns: 1fr; } }
+
+.concl-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 24px;
+  background: var(--white);
+}
+.concl-card.dark {
+  background: var(--black);
+  border-color: var(--black);
+  grid-column: 1 / -1;
+}
+.concl-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g300);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.concl-card.dark .concl-title {
+  color: rgba(255,255,255,.3);
+  border-color: rgba(255,255,255,.1);
+}
+
+.concl-items { display: flex; flex-direction: column; gap: 12px; }
+.concl-item {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--g700);
+}
+.concl-card.dark .concl-item { color: rgba(255,255,255,.65); }
+.concl-item::before {
+  content: '—';
+  flex-shrink: 0;
+  color: var(--g300);
+  font-weight: 300;
+}
+.concl-card.dark .concl-item::before { color: rgba(255,255,255,.2); }
+.concl-item strong { color: var(--ink); }
+.concl-card.dark .concl-item strong { color: rgba(255,255,255,.9); }
+
+.concl-highlight {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: var(--g50);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--g700);
+  font-style: italic;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  margin-top: 80px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-inner span {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g300);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="header">
+  <div class="wrap">
+    <div class="header-inner reveal">
+      <div class="header-left">
+        <div class="logo-wrap">
+          <img src="https://ossabags.com/cdn/shop/files/O_S_S_A.png?v=1689444316&width=135" alt="OSSA BAGS">
+        </div>
+        <h1 class="header-title">Reporte comparativo<br><em>de performance</em></h1>
+        <p class="header-sub">OSSA BAGS &nbsp;·&nbsp; Q1 2026</p>
+      </div>
+      <div class="header-right">
+        <div class="header-period">Período analizado</div>
+        <div class="month-dots">
+          <div class="month-dot ene-c"><div class="dot ene"></div>Enero</div>
+          <div class="month-dot feb-c"><div class="dot feb"></div>Febrero</div>
+          <div class="month-dot mar-c"><div class="dot mar"></div>Marzo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ KPI INDICADORES ══════════ -->
+<div class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>01 &nbsp;—&nbsp; Indicadores clave del trimestre</h2>
+    </div>
+
+    <div class="kpi-grid">
+
+      <!-- GASTO PUBLICITARIO -->
+      <div class="kpi-card reveal" data-month="ene">
+        <div class="kpi-card-label">Inversión publicitaria</div>
+        <div class="kpi-month-rows">
+          <div class="kpi-row best">
+            <div class="kpi-row-label"><div class="dot ene"></div><strong>Enero</strong></div>
+            <div class="kpi-row-val" style="color:var(--ene)">$7,479</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--ene);width:100%"></div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot feb"></div>Febrero</div>
+            <div class="kpi-row-val">$6,083</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--feb);width:81%"></div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot mar"></div>Marzo</div>
+            <div class="kpi-row-val">$6,169</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--mar);width:82%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-insight">
+          <strong>Enero</strong> fue el mes de mayor inversión publicitaria del trimestre, con $7,479 MXN. Febrero y Marzo mantuvieron un gasto más eficiente por debajo de los $6,200.
+        </div>
+      </div>
+
+      <!-- SEGUIDORES -->
+      <div class="kpi-card reveal" data-month="ene">
+        <div class="kpi-card-label">Crecimiento neto de seguidores</div>
+        <div class="kpi-month-rows">
+          <div class="kpi-row best">
+            <div class="kpi-row-label"><div class="dot ene"></div><strong>Enero</strong></div>
+            <div class="kpi-row-val" style="color:var(--ene)">+525</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--ene);width:100%"></div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot feb"></div>Febrero</div>
+            <div class="kpi-row-val">+214</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--feb);width:41%"></div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot mar"></div>Marzo</div>
+            <div class="kpi-row-val">+513</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--mar);width:98%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-insight">
+          <strong>Enero</strong> lideró el crecimiento de comunidad con 525 seguidores netos. <strong>Marzo</strong> casi igualó ese resultado con 513, recuperando fuerza tras la caída de febrero.
+        </div>
+      </div>
+
+      <!-- SESIONES WEB -->
+      <div class="kpi-card reveal" data-month="ene">
+        <div class="kpi-card-label">Sesiones web</div>
+        <div class="kpi-month-rows">
+          <div class="kpi-row best">
+            <div class="kpi-row-label"><div class="dot ene"></div><strong>Enero</strong></div>
+            <div class="kpi-row-val" style="color:var(--ene)">10,373</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--ene);width:100%"></div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot feb"></div>Febrero</div>
+            <div class="kpi-row-val">7,527</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--feb);width:72%"></div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot mar"></div>Marzo</div>
+            <div class="kpi-row-val">7,538</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--mar);width:73%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-insight">
+          <strong>Enero</strong> fue el mes con mayor tráfico del trimestre: 37% más visitas que febrero y marzo, que mantuvieron un volumen muy similar entre sí.
+        </div>
+      </div>
+
+      <!-- VENTAS TOTALES -->
+      <div class="kpi-card reveal" data-month="feb">
+        <div class="kpi-card-label">Ventas totales (MXN)</div>
+        <div class="kpi-month-rows">
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot ene"></div>Enero</div>
+            <div class="kpi-row-val">$2,125</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--ene);width:22%"></div></div>
+          </div>
+          <div class="kpi-row best">
+            <div class="kpi-row-label"><div class="dot feb"></div><strong>Febrero</strong></div>
+            <div class="kpi-row-val" style="color:var(--feb)">$9,770</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--feb);width:100%"></div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-row-label"><div class="dot mar"></div>Marzo</div>
+            <div class="kpi-row-val">$5,740</div>
+          </div>
+          <div class="kpi-bar-wrap">
+            <div class="kpi-bar-track"><div class="kpi-bar-fill" style="background:var(--mar);width:59%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-insight">
+          <strong>Febrero</strong> fue el mejor mes en ventas con $9,770 MXN, impulsado por 15% de descuento y envío gratuito. Marzo alcanzó $5,740 MXN sin esas ventajas, lo que lo posiciona como un resultado sólido.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ GRÁFICOS COMPARATIVOS ══════════ -->
+<div class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>02 &nbsp;—&nbsp; Comparativa mensual por métricas</h2>
+    </div>
+
+    <div class="charts-row">
+
+      <!-- VISITAS WEB -->
+      <div class="chart-card reveal">
+        <div class="chart-card-head">
+          <div class="chart-card-title">Visitas al sitio web</div>
+          <div class="chart-card-sub">Sesiones únicas por mes</div>
+        </div>
+        <div class="chart-wrap"><canvas id="ch-visitas"></canvas></div>
+        <div class="chart-legend">
+          <div class="cl-item"><div class="cl-dot" style="background:var(--ene)"></div>Enero</div>
+          <div class="cl-item"><div class="cl-dot" style="background:var(--feb)"></div>Febrero</div>
+          <div class="cl-item"><div class="cl-dot" style="background:var(--mar)"></div>Marzo</div>
+        </div>
+        <div class="chart-read">
+          <strong>Enero</strong> concentró el mayor volumen de tráfico del trimestre con 10,373 sesiones. Febrero y Marzo registraron cifras similares, estabilizando el tráfico orgánico.
+        </div>
+      </div>
+
+      <!-- CARRITOS -->
+      <div class="chart-card reveal">
+        <div class="chart-card-head">
+          <div class="chart-card-title">Carritos creados</div>
+          <div class="chart-card-sub">Productos añadidos al carrito por mes</div>
+        </div>
+        <div class="chart-wrap"><canvas id="ch-carritos"></canvas></div>
+        <div class="chart-legend">
+          <div class="cl-item"><div class="cl-dot" style="background:var(--ene)"></div>Enero</div>
+          <div class="cl-item"><div class="cl-dot" style="background:var(--feb)"></div>Febrero</div>
+          <div class="cl-item"><div class="cl-dot" style="background:var(--mar)"></div>Marzo</div>
+        </div>
+        <div class="chart-read">
+          <strong>Febrero</strong> generó la mayor cantidad de carritos (57), mostrando que la oferta activa incrementó la intención de compra. Enero y Marzo mostraron niveles similares pero más bajos.
+        </div>
+      </div>
+
+      <!-- VENTAS + PEDIDOS -->
+      <div class="chart-card reveal">
+        <div class="chart-card-head">
+          <div class="chart-card-title">Ventas y pedidos</div>
+          <div class="chart-card-sub">Ingresos MXN y compras concretadas</div>
+        </div>
+        <div class="chart-wrap"><canvas id="ch-ventas-ped"></canvas></div>
+        <div class="chart-legend">
+          <div class="cl-item"><div class="cl-dot" style="background:var(--ene)"></div>Enero</div>
+          <div class="cl-item"><div class="cl-dot" style="background:var(--feb)"></div>Febrero</div>
+          <div class="cl-item"><div class="cl-dot" style="background:var(--mar)"></div>Marzo</div>
+        </div>
+        <div class="chart-read">
+          <strong>Febrero</strong> fue el mejor mes en ventas ($9,770 MXN · 5 pedidos), seguido de Marzo ($5,740 MXN · 2 pedidos). Enero registró solo 1 pedido pese al mayor volumen de tráfico.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ RESUMEN POR MES ══════════ -->
+<div class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>03 &nbsp;—&nbsp; Análisis por mes</h2>
+    </div>
+
+    <div class="mes-grid">
+
+      <!-- ENERO -->
+      <div class="mes-card ene-c reveal">
+        <div class="mes-header">
+          <div class="mes-name">Enero</div>
+          <div class="mes-tag">Máximo tráfico</div>
+        </div>
+        <div class="mes-metrics">
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Sesiones web</span>
+            <span class="mes-metric-val">10,373</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Seg. netos</span>
+            <span class="mes-metric-val">+525</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Ventas</span>
+            <span class="mes-metric-val">$2,125 MXN</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Conversión</span>
+            <span class="mes-metric-val">0.01%</span>
+          </div>
+        </div>
+        <div class="mes-body">
+          <span class="highlight">Enero</span> fue el mes de mayor atracción de tráfico y crecimiento de comunidad del trimestre. Sin embargo, ese volumen no se tradujo en ventas: la tasa de conversión fue la más baja del período (0.01%) con un único pedido registrado.<br><br>
+          El interés existía, pero la capacidad de cierre estuvo limitada, posiblemente por ausencia de incentivos directos y fricciones en el flujo de compra.
+        </div>
+      </div>
+
+      <!-- FEBRERO -->
+      <div class="mes-card feb-c reveal">
+        <div class="mes-header">
+          <div class="mes-name">Febrero</div>
+          <div class="mes-tag">Mejor mes comercial</div>
+        </div>
+        <div class="mes-metrics">
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Sesiones web</span>
+            <span class="mes-metric-val">7,527</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Seg. netos</span>
+            <span class="mes-metric-val">+214</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Ventas</span>
+            <span class="mes-metric-val">$9,770 MXN</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Conversión</span>
+            <span class="mes-metric-val">0.06%</span>
+          </div>
+        </div>
+        <div class="mes-body">
+          <span class="highlight">Febrero</span> fue el mes con mayor eficiencia comercial del trimestre: 5 pedidos, $9,770 MXN en ventas y la tasa de conversión más alta (0.06%). Sin embargo, es importante leer este resultado con contexto.
+        </div>
+        <div class="mes-promo">
+          <strong>Condiciones de la promo activa en febrero:</strong> 15% de descuento + envío gratuito sin mínimo. Los resultados estuvieron directamente impulsados por estas condiciones, lo que los posiciona como un rendimiento apoyado en oferta, no como una conversión orgánica pura.
+        </div>
+      </div>
+
+      <!-- MARZO -->
+      <div class="mes-card mar-c reveal">
+        <div class="mes-header">
+          <div class="mes-name">Marzo</div>
+          <div class="mes-tag">Menor dependencia de promo</div>
+        </div>
+        <div class="mes-metrics">
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Sesiones web</span>
+            <span class="mes-metric-val">7,538</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Seg. netos</span>
+            <span class="mes-metric-val">+513</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Ventas</span>
+            <span class="mes-metric-val">$5,740 MXN</span>
+          </div>
+          <div class="mes-metric">
+            <span class="mes-metric-lbl">Conversión</span>
+            <span class="mes-metric-val">0.02%</span>
+          </div>
+        </div>
+        <div class="mes-body">
+          <span class="highlight">Marzo</span> recuperó el crecimiento de comunidad (513 seguidores netos, casi igual a enero) y mantuvo el tráfico estable. Con 2 pedidos y $5,740 MXN en ventas, fue un mes más moderado en resultados comerciales pero más significativo en términos estratégicos.
+        </div>
+        <div class="mes-promo">
+          <strong>Condiciones en marzo:</strong> Solo 10% de descuento. El envío gratuito quedó acotado a compras desde $3,200 MXN. Este escenario más ajustado empieza a señalar la dirección: construir un público menos dependiente del descuento como principal motivador.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════ CONCLUSIONES ESTRATÉGICAS ══════════ -->
+<div class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>04 &nbsp;—&nbsp; Conclusiones estratégicas</h2>
+    </div>
+
+    <div class="concl-grid">
+
+      <div class="concl-card reveal">
+        <div class="concl-title">Hallazgos del trimestre</div>
+        <div class="concl-items">
+          <div class="concl-item">Enero generó el mayor tráfico (10,373 sesiones) y el mejor crecimiento de comunidad (+525), pero no pudo convertir ese interés en ventas. La conversión fue de apenas 0.01%.</div>
+          <div class="concl-item">Febrero fue el mes comercialmente más fuerte ($9,770 MXN), pero sus resultados estuvieron directamente apoyados en una oferta agresiva de 15% de descuento con envío gratuito.</div>
+          <div class="concl-item">Marzo, con condiciones más ajustadas, generó $5,740 MXN y recuperó fuerza en comunidad. Es el dato más cercano a lo que puede rendir la marca en condiciones no promovidas.</div>
+        </div>
+      </div>
+
+      <div class="concl-card reveal">
+        <div class="concl-title">Lectura de la tendencia</div>
+        <div class="concl-items">
+          <div class="concl-item">Existe un patrón claro: el tráfico llega, hay interés, pero el embudo de compra presenta fugas significativas. El abandono entre sesión y pedido sigue siendo muy alto en los tres meses.</div>
+          <div class="concl-item">El crecimiento de comunidad es consistente (enero +525, marzo +513), lo que indica que la marca está generando descubrimiento y atracción. El contenido conecta.</div>
+          <div class="concl-item">La diferencia entre febrero (promo agresiva) y marzo (promo moderada) sugiere que sin incentivo fuerte, la conversión cae. Eso señala una oportunidad de optimización del sitio y del proceso de compra.</div>
+        </div>
+      </div>
+
+      <div class="concl-card dark reveal">
+        <div class="concl-title">Próximas acciones recomendadas</div>
+        <div class="concl-items">
+          <div class="concl-item"><strong>Mejorar la experiencia de compra en el sitio.</strong> Hay fricciones en el flujo que limitan la conversión. Actualizar fichas de producto, navegación y proceso de checkout puede impactar directamente en los resultados sin necesidad de aumentar el gasto publicitario.</div>
+          <div class="concl-item"><strong>Construir un público menos dependiente de la oferta.</strong> La estrategia actual está probando condiciones de descuento progresivamente menores. El objetivo es identificar a qué público le interesa la marca por su valor, no solo por el precio.</div>
+          <div class="concl-item"><strong>Reforzar el fondo del embudo.</strong> El volumen de tráfico ya existe. Activar remarketing para usuarios que visitaron producto o añadieron al carrito puede generar una mejora directa en conversión sin requerir más inversión en captación.</div>
+          <div class="concl-item"><strong>Mantener el ritmo de comunidad.</strong> El crecimiento de seguidores es estable y genuino. Capitalizar ese interés con contenido de producto más orientado al cierre puede ayudar a reducir la dependencia del descuento como principal detonador de compra.</div>
+        </div>
+        <div class="concl-highlight" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);">
+          La marca está construyendo visibilidad y atracción de manera consistente. El siguiente paso no es más tráfico, sino hacer que el tráfico existente compre con mayor frecuencia y con menor necesidad de incentivo.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<div class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>OSSA BAGS</span>
+      <span>Reporte comparativo · Enero / Febrero / Marzo 2026</span>
+      <span>Documento confidencial</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+Chart.defaults.font.family = "'DM Sans', 'Helvetica Neue', sans-serif";
+Chart.defaults.color = '#9a9a9a';
+
+const ENE = '#B5895A';
+const FEB = '#3D6B5E';
+const MAR = '#7A4F6D';
+const GRID = '#f2f2f2';
+
+const tipStyle = {
+  backgroundColor: '#0f0f0f',
+  titleColor: '#fff',
+  bodyColor: '#c0c0c0',
+  padding: 10,
+  cornerRadius: 4,
+  titleFont: { size: 11, weight: '600' },
+  bodyFont: { size: 11 }
+};
+
+const scaleStyle = {
+  x: {
+    grid: { display: false },
+    border: { display: false },
+    ticks: { font: { size: 11 }, color: '#b0b0b0' }
+  },
+  y: {
+    grid: { color: GRID, drawTicks: false },
+    border: { display: false },
+    ticks: { font: { size: 11 }, color: '#b0b0b0', padding: 8 }
+  }
+};
+
+// ── VISITAS WEB ──
+new Chart(document.getElementById('ch-visitas'), {
+  type: 'bar',
+  data: {
+    labels: ['Enero', 'Febrero', 'Marzo'],
+    datasets: [{
+      data: [10373, 7527, 7538],
+      backgroundColor: [ENE, FEB, MAR],
+      borderRadius: 5,
+      barPercentage: 0.55,
+      categoryPercentage: 0.6,
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tipStyle, callbacks: { label: ctx => ' ' + ctx.parsed.y.toLocaleString('es-MX') + ' sesiones' } }
+    },
+    scales: { ...scaleStyle, y: { ...scaleStyle.y, ticks: { ...scaleStyle.y.ticks, callback: v => v.toLocaleString('es-MX') } } },
+    animation: { duration: 900, easing: 'easeOutQuart' }
+  }
+});
+
+// ── CARRITOS ──
+new Chart(document.getElementById('ch-carritos'), {
+  type: 'bar',
+  data: {
+    labels: ['Enero', 'Febrero', 'Marzo'],
+    datasets: [{
+      data: [31, 57, 30],
+      backgroundColor: [ENE, FEB, MAR],
+      borderRadius: 5,
+      barPercentage: 0.55,
+      categoryPercentage: 0.6,
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tipStyle, callbacks: { label: ctx => ' ' + ctx.parsed.y + ' carritos' } }
+    },
+    scales: scaleStyle,
+    animation: { duration: 900, easing: 'easeOutQuart' }
+  }
+});
+
+// ── VENTAS + PEDIDOS (grouped) ──
+new Chart(document.getElementById('ch-ventas-ped'), {
+  type: 'bar',
+  data: {
+    labels: ['Enero', 'Febrero', 'Marzo'],
+    datasets: [
+      {
+        label: 'Ventas (MXN)',
+        data: [2125, 9770, 5740],
+        backgroundColor: [
+          'rgba(181,137,90,0.85)',
+          'rgba(61,107,94,0.85)',
+          'rgba(122,79,109,0.85)'
+        ],
+        borderRadius: 4,
+        barPercentage: 0.65,
+        categoryPercentage: 0.65,
+        borderWidth: 0
+      },
+      {
+        label: 'Pedidos ×1000',
+        data: [1000, 5000, 2000],
+        backgroundColor: [
+          'rgba(181,137,90,0.25)',
+          'rgba(61,107,94,0.25)',
+          'rgba(122,79,109,0.25)'
+        ],
+        borderRadius: 4,
+        barPercentage: 0.65,
+        categoryPercentage: 0.65,
+        borderWidth: 0
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: true,
+        position: 'bottom',
+        labels: { boxWidth: 10, boxHeight: 10, font: { size: 10 }, padding: 12, color: '#9a9a9a' }
+      },
+      tooltip: {
+        ...tipStyle,
+        callbacks: {
+          label: ctx => {
+            if (ctx.datasetIndex === 0) return ' Ventas: $' + ctx.parsed.y.toLocaleString('es-MX') + ' MXN';
+            return ' Pedidos: ' + (ctx.parsed.y / 1000);
+          }
+        }
+      }
+    },
+    scales: { ...scaleStyle, y: { ...scaleStyle.y, ticks: { ...scaleStyle.y.ticks, callback: v => '$' + (v/1000).toFixed(0) + 'k' } } },
+    animation: { duration: 900, easing: 'easeOutQuart' }
+  }
+});
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('in'), i * 70);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.07 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
